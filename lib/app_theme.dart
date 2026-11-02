@@ -1,0 +1,54 @@
+import 'dart:ui';
+
+import 'package:flutter/material.dart';
+
+class AppTheme {
+  static const Color black = Color(0xFF171717);
+  static const Color white = Color(0xFFFFFFFF);
+  static const Color grey = Color(0xFF9E9E9E);
+  static ThemeData lightTheme = ThemeData();
+  static ThemeData darkTheme = ThemeData(
+    scaffoldBackgroundColor: black,
+    appBarTheme: const AppBarTheme(
+      foregroundColor: white,
+      centerTitle: true,
+      titleTextStyle: TextStyle(
+        color: white,
+        fontSize: 20,
+        fontWeight: FontWeight.w500,
+      ),
+    ),
+    textTheme: TextTheme(
+      titleLarge: TextStyle(
+        color: white,
+        fontSize: 24,
+        fontWeight: FontWeight.w500,
+      ),
+      titleMedium: TextStyle(
+        color: black,
+        fontSize: 24,
+        fontWeight: FontWeight.w700,
+      ),
+      headlineLarge: TextStyle(
+        color: white,
+        fontSize: 20,
+        fontWeight: FontWeight.w700,
+      ),
+      headlineMedium: TextStyle(
+        color: white,
+        fontSize: 16,
+        fontWeight: FontWeight.w700,
+      ),
+      headlineSmall: TextStyle(
+        color: white,
+        fontSize: 14,
+        fontWeight: FontWeight.w700,
+      ),
+      titleSmall: TextStyle(
+        color: grey,
+        fontSize: 12,
+        fontWeight: FontWeight.w500,
+      ),
+    ),
+  );
+}
