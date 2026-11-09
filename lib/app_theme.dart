@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 
 class AppTheme {
@@ -10,6 +8,7 @@ class AppTheme {
   static ThemeData darkTheme = ThemeData(
     scaffoldBackgroundColor: black,
     appBarTheme: const AppBarTheme(
+      backgroundColor: black,
       foregroundColor: white,
       centerTitle: true,
       titleTextStyle: TextStyle(
