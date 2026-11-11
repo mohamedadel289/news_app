@@ -48,6 +48,11 @@ class AppTheme {
         fontSize: 12,
         fontWeight: FontWeight.w500,
       ),
+      bodyLarge: TextStyle(
+        color: black,
+        fontSize: 32,
+        fontWeight: FontWeight.w500,
+      ),
     ),
   );
 }
