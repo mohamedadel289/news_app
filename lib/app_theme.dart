@@ -4,6 +4,7 @@ class AppTheme {
   static const Color black = Color(0xFF171717);
   static const Color white = Color(0xFFFFFFFF);
   static const Color grey = Color(0xFF9E9E9E);
+  static const Color greyDark = Color(0xFFA0A0A0);
   static ThemeData lightTheme = ThemeData();
   static ThemeData darkTheme = ThemeData(
     scaffoldBackgroundColor: black,
@@ -44,7 +45,7 @@ class AppTheme {
         fontWeight: FontWeight.w700,
       ),
       titleSmall: TextStyle(
-        color: grey,
+        color: greyDark,
         fontSize: 12,
         fontWeight: FontWeight.w500,
       ),

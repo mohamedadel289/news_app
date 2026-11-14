@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:news/categories/categories_veiw.dart';
+import 'package:news/news/news_veiw.dart';
 
 class HomeScreen extends StatelessWidget {
   static const String routeName = '/home';
@@ -10,7 +10,7 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text('Home'),
       ),
-      body: const CategoriesView(),
+      body: NewsView(),
     );
   }
 }
