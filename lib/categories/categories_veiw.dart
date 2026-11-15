@@ -3,7 +3,8 @@ import 'package:news/models/categories_model.dart';
 import 'package:news/categories/category_item.dart';
 
 class CategoriesView extends StatelessWidget {
-  const CategoriesView({super.key});
+  void Function(CategoriesModel) onCategorySelected;
+  CategoriesView({required this.onCategorySelected});
 
   @override
   Widget build(BuildContext context) {
@@ -21,10 +22,19 @@ class CategoriesView extends StatelessWidget {
           ),
           Expanded(
             child: ListView.separated(
-              itemBuilder: (_, index) => CategoryItem(
-                index: index,
-                category: CategoriesModel.getCategories()[index],
-              ),
+              itemBuilder: (_, index) {
+                CategoriesModel category =
+                    CategoriesModel.getCategories()[index];
+                return GestureDetector(
+                  onTap: () {
+                    onCategorySelected(category);
+                  },
+                  child: CategoryItem(
+                    index: index,
+                    category: category,
+                  ),
+                );
+              },
               itemCount: CategoriesModel.getCategories().length,
               // shrinkWrap: true,
               // physics: const NeverScrollableScrollPhysics(),

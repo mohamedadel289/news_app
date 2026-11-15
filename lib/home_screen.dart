@@ -1,16 +1,42 @@
 import 'package:flutter/material.dart';
+import 'package:news/categories/categories_veiw.dart';
+import 'package:news/drawer/home_drawer.dart';
+import 'package:news/models/categories_model.dart';
 import 'package:news/news/news_veiw.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   static const String routeName = '/home';
-  const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  CategoriesModel? selectedCategory;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Home'),
+        title: Text(
+          selectedCategory == null ? 'Home' : selectedCategory!.name,
+        ),
       ),
-      body: NewsView(),
+      drawer: HomeDrawer(onHomePressed: onBackPressed),
+      body: selectedCategory == null
+          ? CategoriesView(onCategorySelected: oncategorySelected)
+          : NewsView(),
     );
+  }
+
+  void oncategorySelected(CategoriesModel category) {
+    selectedCategory = category;
+    setState(() {});
+  }
+
+  void onBackPressed() {
+    if (selectedCategory == null) return;
+    selectedCategory = null;
+    setState(() {});
   }
 }
