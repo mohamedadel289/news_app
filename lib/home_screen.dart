@@ -7,6 +7,8 @@ import 'package:news/news/news_veiw.dart';
 class HomeScreen extends StatefulWidget {
   static const String routeName = '/home';
 
+  const HomeScreen({super.key});
+
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
@@ -25,7 +27,7 @@ class _HomeScreenState extends State<HomeScreen> {
       drawer: HomeDrawer(onHomePressed: onBackPressed),
       body: selectedCategory == null
           ? CategoriesView(onCategorySelected: oncategorySelected)
-          : NewsView(),
+          : const NewsView(),
     );
   }
 

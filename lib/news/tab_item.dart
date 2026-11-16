@@ -8,7 +8,7 @@ class TabItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    TextTheme theme = Theme.of(context).textTheme;
+    final TextTheme theme = Theme.of(context).textTheme;
     return Text(
       source.name,
       style: isSelected ? theme.headlineMedium : theme.headlineSmall,

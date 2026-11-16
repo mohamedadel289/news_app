@@ -25,8 +25,8 @@ class _NewsViewState extends State<NewsView> {
             dividerColor: Colors.transparent,
             indicatorColor: AppTheme.white,
             tabAlignment: .start,
-            labelPadding: EdgeInsetsDirectional.only(end: 16.0),
-            padding: EdgeInsetsDirectional.only(start: 16.0),
+            labelPadding: const EdgeInsetsDirectional.only(end: 16.0),
+            padding: const EdgeInsetsDirectional.only(start: 16.0),
             onTap: (index) {
               if (selectedIndex == index) return;
               if (selectedIndex != index) {
@@ -46,7 +46,7 @@ class _NewsViewState extends State<NewsView> {
                 .toList(),
           ),
         ),
-        SizedBox(height: 25.0),
+        const SizedBox(height: 25.0),
         Expanded(
           child: ListView.separated(
             padding: const EdgeInsets.symmetric(
@@ -54,7 +54,7 @@ class _NewsViewState extends State<NewsView> {
               vertical: 18.0,
             ),
             itemBuilder: (context, index) {
-              return NewsItem();
+              return const NewsItem();
             },
             separatorBuilder: (context, index) => const SizedBox(height: 16.0),
             itemCount: 10,

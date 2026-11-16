@@ -6,8 +6,8 @@ class NewsItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    DateTime fifteenAgo = DateTime.now().subtract(Duration(hours: 15));
-    TextTheme theme = Theme.of(context).textTheme;
+    final DateTime fifteenAgo = DateTime.now().subtract(const Duration(hours: 15));
+    final TextTheme theme = Theme.of(context).textTheme;
     return Container(
       padding: const EdgeInsets.all(8.0),
       decoration: BoxDecoration(
@@ -30,14 +30,14 @@ class NewsItem extends StatelessWidget {
               fit: BoxFit.cover,
             ),
           ),
-          SizedBox(height: 10.0),
+          const SizedBox(height: 10.0),
           Text(
             '40-year-old man falls 200 feet to his death while canyoneering at national park',
             style: theme.headlineMedium,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
-          SizedBox(height: 10.0),
+          const SizedBox(height: 10.0),
           Row(
             children: [
               Expanded(
@@ -48,7 +48,7 @@ class NewsItem extends StatelessWidget {
                   style: theme.titleSmall,
                 ),
               ),
-              SizedBox(width: 10.0),
+              const SizedBox(width: 10.0),
               Text(
                 timeago.format(fifteenAgo),
                 style: theme.titleSmall,

@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:news/models/categories_model.dart';
 
 class CategoryItem extends StatelessWidget {
-  int index;
-  CategoriesModel category;
-  CategoryItem({super.key, required this.index, required this.category});
+  final int index;
+  final CategoriesModel category;
+  const CategoryItem({super.key, required this.index, required this.category});
 
   @override
   Widget build(BuildContext context) {

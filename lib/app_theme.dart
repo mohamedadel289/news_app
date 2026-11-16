@@ -18,7 +18,7 @@ class AppTheme {
         fontWeight: FontWeight.w500,
       ),
     ),
-    textTheme: TextTheme(
+    textTheme: const TextTheme(
       titleLarge: TextStyle(
         color: white,
         fontSize: 24,
