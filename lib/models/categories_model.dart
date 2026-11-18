@@ -1,9 +1,9 @@
 class CategoriesModel {
-  String id;
-  String name;
-  String imagepath;
+  final String id;
+  final String name;
+  final String imagepath;
 
-  CategoriesModel({
+  const CategoriesModel({
     required this.name,
     required this.imagepath,
     required this.id,
@@ -11,38 +11,38 @@ class CategoriesModel {
 
   static List<CategoriesModel> getCategories() {
     return <CategoriesModel>[
-      CategoriesModel(
-        id: '',
+      const CategoriesModel(
+        id: 'general',
         name: 'General',
         imagepath: 'general.png',
       ),
-      CategoriesModel(
-        id: '',
+      const CategoriesModel(
+        id: 'business',
         name: 'Business',
         imagepath: 'busniess.png',
       ),
-      CategoriesModel(
-        id: '',
+      const CategoriesModel(
+        id: 'sports',
         name: 'Sports',
         imagepath: 'sport.png',
       ),
-      CategoriesModel(
-        id: '',
+      const CategoriesModel(
+        id: 'technology',
         name: 'Technology',
         imagepath: 'technology.png',
       ),
-      CategoriesModel(
-        id: '',
+      const CategoriesModel(
+        id: 'entertainment',
         name: 'Entertainment',
         imagepath: 'entertainment.png',
       ),
-      CategoriesModel(
-        id: '',
+      const CategoriesModel(
+        id: 'health',
         name: 'Health',
         imagepath: 'health.png',
       ),
-      CategoriesModel(
-        id: '',
+      const CategoriesModel(
+        id: 'science',
         name: 'Science',
         imagepath: 'science.png',
       ),

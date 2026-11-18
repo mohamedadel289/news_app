@@ -27,7 +27,9 @@ class _HomeScreenState extends State<HomeScreen> {
       drawer: HomeDrawer(onHomePressed: onBackPressed),
       body: selectedCategory == null
           ? CategoriesView(onCategorySelected: oncategorySelected)
-          : const NewsView(),
+          : NewsView(
+              categoryId: selectedCategory!.id,
+            ),
     );
   }
 

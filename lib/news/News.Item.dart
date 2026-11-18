@@ -6,7 +6,9 @@ class NewsItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final DateTime fifteenAgo = DateTime.now().subtract(const Duration(hours: 15));
+    final DateTime fifteenAgo = DateTime.now().subtract(
+      const Duration(hours: 15),
+    );
     final TextTheme theme = Theme.of(context).textTheme;
     return Container(
       padding: const EdgeInsets.all(8.0),
