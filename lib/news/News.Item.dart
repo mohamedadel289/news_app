@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:news/models/news_responses/News.dart';
 import 'package:timeago/timeago.dart' as timeago;
 
 class NewsItem extends StatelessWidget {
-  const NewsItem({super.key});
+  final News news;
+  const NewsItem({super.key, required this.news});
 
   @override
   Widget build(BuildContext context) {
@@ -25,8 +27,8 @@ class NewsItem extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(8.0),
-            child: Image.asset(
-              'asset/images/Rectangle1.png',
+            child: Image.network(
+              news.urlToImage ?? 'https://www.google.com/imgres?q=no%20image&imgurl=https%3A%2F%2Fstatic.vecteezy.com%2Fsystem%2Fresources%2Fthumbnails%2F022%2F059%2F000%2Fsmall_2x%2Fno-image-available-icon-vector.jpg&imgrefurl=https%3A%2F%2Fwww.vecteezy.com%2Fvector-art%2F22059000-no-image-available-icon&docid=dtNhUyRFiL26eM&tbnid=SUoeLPW0M2iQuM&vet=12ahUKEwj1yvXWvJKYAxXNm_0HHfseIK8QnPAOegQIOBAA..i&w=700&h=700&hcb=2&ved=2ahUKEwj1yvXWvJKYAxXNm_0HHfseIK8QnPAOegQIOBAA',
               height: MediaQuery.of(context).size.height * 0.25,
               width: double.infinity,
               fit: BoxFit.cover,
@@ -34,7 +36,7 @@ class NewsItem extends StatelessWidget {
           ),
           const SizedBox(height: 10.0),
           Text(
-            '40-year-old man falls 200 feet to his death while canyoneering at national park',
+            news.title ?? '',
             style: theme.headlineMedium,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
@@ -44,7 +46,7 @@ class NewsItem extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  'By : Jon Haworth',
+                  'By : ${news.source?.name ?? 'Unknown'}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: theme.titleSmall,
@@ -52,7 +54,7 @@ class NewsItem extends StatelessWidget {
               ),
               const SizedBox(width: 10.0),
               Text(
-                timeago.format(fifteenAgo),
+                timeago.format(news.publishedAt ?? DateTime.now()),
                 style: theme.titleSmall,
               ),
             ],

@@ -15,12 +15,13 @@ class NewsView extends StatefulWidget {
 
 class _NewsViewState extends State<NewsView> {
   int selectedIndex = 0;
+  late final getSourcesFuture = ApiService.getSources(widget.categoryId);
 
   // get apiService => null;
   @override
   Widget build(BuildContext context) {
     return FutureBuilder(
-      future: ApiService.getSources(widget.categoryId),
+      future: getSourcesFuture,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const LoadingIndactor();
@@ -58,17 +59,30 @@ class _NewsViewState extends State<NewsView> {
               ),
               const SizedBox(height: 25.0),
               Expanded(
-                child: ListView.separated(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16.0,
-                    vertical: 18.0,
-                  ),
-                  itemBuilder: (context, index) {
-                    return const NewsItem();
+                child: FutureBuilder(
+                  future: ApiService.getNews(Sources[selectedIndex].id!),
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return const LoadingIndactor();
+                    } else if (snapshot.hasError ||
+                        snapshot.data?.status != 'ok') {
+                      return const ErrorIndactor();
+                    } else {
+                      final newsList = snapshot.data?.NewsList ?? [];
+                      return ListView.separated(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16.0,
+                          vertical: 18.0,
+                        ),
+                        itemBuilder: (context, index) {
+                          return NewsItem(news: newsList[index]);
+                        },
+                        separatorBuilder: (context, index) =>
+                            const SizedBox(height: 16.0),
+                        itemCount: newsList.length,
+                      );
+                    }
                   },
-                  separatorBuilder: (context, index) =>
-                      const SizedBox(height: 16.0),
-                  itemCount: 10,
                 ),
               ),
             ],
