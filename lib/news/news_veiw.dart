@@ -15,6 +15,7 @@ class NewsView extends StatefulWidget {
 
 class _NewsViewState extends State<NewsView> {
   int selectedIndex = 0;
+  String query = '';
   late final getSourcesFuture = ApiService.getSources(widget.categoryId);
 
   // get apiService => null;
@@ -33,7 +34,6 @@ class _NewsViewState extends State<NewsView> {
             children: [
               DefaultTabController(
                 length: Sources.length,
-
                 child: TabBar(
                   isScrollable: true,
                   dividerColor: Colors.transparent,
@@ -57,10 +57,13 @@ class _NewsViewState extends State<NewsView> {
                   ).toList(),
                 ),
               ),
+
               const SizedBox(height: 25.0),
               Expanded(
                 child: FutureBuilder(
-                  future: ApiService.getNews(Sources[selectedIndex].id!),
+                  future: query.isEmpty
+                      ? ApiService.getNews(Sources[selectedIndex].id!)
+                      : ApiService.searchNews(query),
                   builder: (context, snapshot) {
                     if (snapshot.connectionState == ConnectionState.waiting) {
                       return const LoadingIndactor();

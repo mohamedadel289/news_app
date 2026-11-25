@@ -30,7 +30,9 @@ class News {
     description: json['description'] as dynamic,
     url: json['url'] as String?,
     urlToImage: json['urlToImage'] as dynamic,
-    publishedAt: DateTime.parse(json['publishedAt'] as String),
+    publishedAt: json['publishedAt'] != null
+        ? DateTime.parse(json['publishedAt'] as String)
+        : null,
     content: json['content'] as dynamic,
   );
 

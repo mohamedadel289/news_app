@@ -5,6 +5,20 @@ class AppTheme {
   static const Color white = Color(0xFFFFFFFF);
   static const Color grey = Color(0xFF9E9E9E);
   static const Color greyDark = Color(0xFFA0A0A0);
+
+  static ThemeData searchTheme = ThemeData(
+    scaffoldBackgroundColor: black,
+    appBarTheme: const AppBarTheme(
+      backgroundColor: black,
+      foregroundColor: white,
+      iconTheme: IconThemeData(color: white),
+    ),
+    inputDecorationTheme: const InputDecorationTheme(
+      hintStyle: TextStyle(color: grey),
+      border: InputBorder.none,
+    ),
+  );
+
   static ThemeData lightTheme = ThemeData();
   static ThemeData darkTheme = ThemeData(
     scaffoldBackgroundColor: black,
