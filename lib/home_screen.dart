@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:news/categories/categories_veiw.dart';
 import 'package:news/drawer/home_drawer.dart';
 import 'package:news/models/categories_model.dart';
-import 'package:news/news/news_veiw.dart';
+import 'package:news/news/view/widegts/news_veiw.dart';
 import 'package:news/widgets/SearchDelegate.dart';
 
 class HomeScreen extends StatefulWidget {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:news/models/news_responses/News.dart';
-import 'package:news/news/news_webview.dart';
+import 'package:news/news/data/models/News.dart';
+import 'package:news/news/view/widegts/news_webview.dart';
 import 'package:timeago/timeago.dart' as timeago;
 import 'package:url_launcher/url_launcher.dart';
 

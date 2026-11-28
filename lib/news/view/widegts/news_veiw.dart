@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:news/api/api_service.dart';
 import 'package:news/app_theme.dart';
-import 'package:news/news/News.Item.dart';
+import 'package:news/news/view/widegts/News.Item.dart';
+import 'package:news/news/view_model/news_view_model.dart';
 import 'package:news/sources/view/widgets/tab_item.dart';
 import 'package:news/sources/viewmodel/sources_view_model.dart';
 import 'package:news/widgets/Error_indactor.dart';
@@ -19,6 +19,7 @@ class _NewsViewState extends State<NewsView> {
   int selectedIndex = 0;
   String query = '';
   final sourcesViewModel = SourcesViewModel();
+  final newsViewModel = NewsViewModel();
 
   @override
   void initState() {
@@ -39,6 +40,9 @@ class _NewsViewState extends State<NewsView> {
             return ErrorIndactor(viewModel.errrorMessage!);
           } else {
             final sources = viewModel.sources;
+            query.isEmpty
+                ? newsViewModel.getNews(sources[selectedIndex].id!)
+                : newsViewModel.getNews(query);
             return Column(
               children: [
                 DefaultTabController(
@@ -72,32 +76,31 @@ class _NewsViewState extends State<NewsView> {
 
                 const SizedBox(height: 25.0),
                 Expanded(
-                  child: FutureBuilder(
-                    future: query.isEmpty
-                        ? ApiService.getNews(sources[selectedIndex].id!)
-                        : ApiService.searchNews(query),
-                    builder: (context, snapshot) {
-                      if (snapshot.connectionState == ConnectionState.waiting) {
-                        return const LoadingIndactor();
-                      } else if (snapshot.hasError ||
-                          snapshot.data?.status != 'ok') {
-                        return const ErrorIndactor();
-                      } else {
-                        final newsList = snapshot.data?.NewsList ?? [];
-                        return ListView.separated(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16.0,
-                            vertical: 18.0,
-                          ),
-                          itemBuilder: (context, index) {
-                            return NewsItem(news: newsList[index]);
-                          },
-                          separatorBuilder: (context, index) =>
-                              const SizedBox(height: 16.0),
-                          itemCount: newsList.length,
-                        );
-                      }
-                    },
+                  child: ChangeNotifierProvider(
+                    create: (context) => newsViewModel,
+                    child: Consumer<NewsViewModel>(
+                      builder: (_, viewModel, _) {
+                        if (viewModel.isLoading) {
+                          return const LoadingIndactor();
+                        } else if (viewModel.errorMessage != null) {
+                          return ErrorIndactor(viewModel.errorMessage!);
+                        } else {
+                          final newsList = viewModel.NewsList;
+                          return ListView.separated(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16.0,
+                              vertical: 18.0,
+                            ),
+                            itemBuilder: (context, index) {
+                              return NewsItem(news: newsList[index]);
+                            },
+                            separatorBuilder: (context, index) =>
+                                const SizedBox(height: 16.0),
+                            itemCount: newsList.length,
+                          );
+                        }
+                      },
+                    ),
                   ),
                 ),
               ],

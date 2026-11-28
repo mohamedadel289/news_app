@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:news/api/api_service.dart';
 import 'package:news/app_theme.dart';
-import 'package:news/models/news_responses/news_responses.dart';
-import 'package:news/news/news_webview.dart';
+import 'package:news/news/data/models/news_responses.dart';
+import 'package:news/news/view/widegts/news_webview.dart';
 
 class NewSearchDelegate extends SearchDelegate {
   @override
