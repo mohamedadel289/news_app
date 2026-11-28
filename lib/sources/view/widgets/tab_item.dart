@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:news/models/source_respone/source.dart';
+import 'package:news/sources/date/models/source.dart';
 
 class TabItem extends StatelessWidget {
   Source source;

@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 
 class ErrorIndactor extends StatelessWidget {
-  const ErrorIndactor({super.key});
+  final String errorMessage;
+  const ErrorIndactor([this.errorMessage = 'Something went wrong']);
 
   @override
   Widget build(BuildContext context) {
     return Center(
       child: Text(
-        'Something went wrong',
+        errorMessage,
         style: Theme.of(context).textTheme.bodyLarge,
       ),
     );
