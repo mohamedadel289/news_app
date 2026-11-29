@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:news/models/categories_model.dart';
+import 'package:news/categories/data/models/categories_model.dart';
 
 class CategoryItem extends StatelessWidget {
   final int index;

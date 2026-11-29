@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:news/categories/category_item.dart';
-import 'package:news/models/categories_model.dart';
+import 'package:news/categories/data/models/categories_model.dart';
+import 'package:news/categories/view/widgets/category_item.dart';
 
 class CategoriesView extends StatelessWidget {
   final void Function(CategoriesModel) onCategorySelected;

@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as https;
-import 'package:news/api/api_constants.dart';
 import 'package:news/news/data/models/news_responses.dart';
+import 'package:news/shared/constants/api_constants.dart';
 
 class NewsDataSources {
   Future<NewsResponses> getNews(String sourceId) async {

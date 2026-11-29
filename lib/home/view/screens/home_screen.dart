@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:news/categories/categories_veiw.dart';
-import 'package:news/drawer/home_drawer.dart';
-import 'package:news/models/categories_model.dart';
+import 'package:news/categories/data/models/categories_model.dart';
+import 'package:news/categories/view/widgets/categories_veiw.dart';
+import 'package:news/home/view/widgets/home_drawer.dart';
 import 'package:news/news/view/widegts/news_veiw.dart';
-import 'package:news/widgets/SearchDelegate.dart';
+import 'package:news/search/view/search_delegate.dart';
 
 class HomeScreen extends StatefulWidget {
   static const String routeName = '/home';

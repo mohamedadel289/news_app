@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:news/app_theme.dart';
 import 'package:news/news/view/widegts/News.Item.dart';
 import 'package:news/news/view_model/news_view_model.dart';
+import 'package:news/shared/theme/app_theme.dart';
+import 'package:news/shared/widgets/Error_indactor.dart';
+import 'package:news/shared/widgets/Loading_indactor.dart';
 import 'package:news/sources/view/widgets/tab_item.dart';
 import 'package:news/sources/viewmodel/sources_view_model.dart';
-import 'package:news/widgets/Error_indactor.dart';
-import 'package:news/widgets/Loading_indactor.dart';
 import 'package:provider/provider.dart';
 
 class NewsView extends StatefulWidget {
