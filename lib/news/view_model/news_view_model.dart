@@ -1,16 +1,16 @@
-import 'package:flutter/material.dart';
-import 'package:news/news/data/data_sources/news_data_sources.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:news/news/data/models/News.dart';
+import 'package:news/news/data/repository/news_repository.dart';
 
 class NewsViewModel with ChangeNotifier {
-  final newsDataSources = NewsDataSources();
-  List<News> NewsList = [];
+  final NewsRepository repositery = NewsRepository();
+  List<News> newsList = [];
   bool isLoading = false;
   String? errorMessage;
   Future<void> getNews(String sourceID) async {
     isLoading = true;
     try {
-      NewsList = await newsDataSources.getNews(sourceID);
+      newsList = await repositery.getNews(sourceID);
     } catch (error) {
       errorMessage = error.toString();
     }

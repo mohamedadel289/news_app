@@ -85,7 +85,7 @@ class _NewsViewState extends State<NewsView> {
                         } else if (viewModel.errorMessage != null) {
                           return ErrorIndactor(viewModel.errorMessage!);
                         } else {
-                          final newsList = viewModel.NewsList;
+                          final newsList = viewModel.newsList;
                           return ListView.separated(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 16.0,
