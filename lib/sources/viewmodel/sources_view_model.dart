@@ -1,26 +1,18 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-import 'package:news/sources/date/data_sources/sources_data_source.dart';
 import 'package:news/sources/date/models/source.dart';
+import 'package:news/sources/date/repository/sources_repository.dart';
 
 class SourcesViewModel with ChangeNotifier {
-  final sourcesDataSource = SourcesDataSource();
+  final SourcesRepository repositery = SourcesRepository();
   List<Source> sources = [];
   bool isLoading = false;
-  String? errrorMessage;
+  String? errorMessage;
   Future<void> getSources(String categoryId) async {
     isLoading = true;
     try {
-      final Response = await sourcesDataSource.getSources(categoryId);
-      if (Response.status == "ok" && Response.sources != null) {
-        {
-          sources = Response.sources!;
-        }
-      } else {
-        errrorMessage = 'failed to load sources';
-      }
+      sources = await repositery.getSources(categoryId);
     } catch (error) {
-      errrorMessage = error.toString();
+      errorMessage = error.toString();
     }
     isLoading = false;
     notifyListeners();

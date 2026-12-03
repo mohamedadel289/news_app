@@ -10,12 +10,7 @@ class NewsViewModel with ChangeNotifier {
   Future<void> getNews(String sourceID) async {
     isLoading = true;
     try {
-      final newsResponse = await newsDataSources.getNews(sourceID);
-      if (newsResponse.status == 'ok' && newsResponse.NewsList != null) {
-        NewsList = newsResponse.NewsList!;
-      } else {
-        errorMessage = 'An error occurred';
-      }
+      NewsList = await newsDataSources.getNews(sourceID);
     } catch (error) {
       errorMessage = error.toString();
     }

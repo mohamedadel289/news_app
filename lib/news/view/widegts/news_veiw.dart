@@ -36,8 +36,8 @@ class _NewsViewState extends State<NewsView> {
         builder: (_, viewModel, _) {
           if (viewModel.isLoading) {
             return const LoadingIndactor();
-          } else if (viewModel.errrorMessage != null) {
-            return ErrorIndactor(viewModel.errrorMessage!);
+          } else if (viewModel.errorMessage != null) {
+            return ErrorIndactor(viewModel.errorMessage!);
           } else {
             final sources = viewModel.sources;
             query.isEmpty
