@@ -19,7 +19,7 @@ class NewsView extends StatefulWidget {
 class _NewsViewState extends State<NewsView> {
   int selectedIndex = 0;
   String query = '';
-  final sourcesViewModel = SourcesViewModel();
+  final sourcesViewModel = ServiceLocator.sourcesViewModel;
   final newsViewModel = ServiceLocator.newsViewModel;
 
   @override

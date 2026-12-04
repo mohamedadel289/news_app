@@ -3,7 +3,8 @@ import 'package:news/sources/date/models/source.dart';
 import 'package:news/sources/date/repository/sources_repository.dart';
 
 class SourcesViewModel with ChangeNotifier {
-  final SourcesRepository repositery = SourcesRepository();
+  final SourcesRepository repositery;
+  SourcesViewModel(this.repositery);
   List<Source> sources = [];
   bool isLoading = false;
   String? errorMessage;
