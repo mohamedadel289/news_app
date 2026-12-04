@@ -3,7 +3,8 @@ import 'package:news/news/data/models/News.dart';
 import 'package:news/news/data/repository/news_repository.dart';
 
 class NewsViewModel with ChangeNotifier {
-  final NewsRepository repositery = NewsRepository();
+  final NewsRepository repositery;
+  NewsViewModel(this.repositery);
   List<News> newsList = [];
   bool isLoading = false;
   String? errorMessage;

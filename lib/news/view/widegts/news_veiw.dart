@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:news/news/view/widegts/News.Item.dart';
 import 'package:news/news/view_model/news_view_model.dart';
+import 'package:news/shared/service_locator.dart';
 import 'package:news/shared/theme/app_theme.dart';
 import 'package:news/shared/widgets/Error_indactor.dart';
 import 'package:news/shared/widgets/Loading_indactor.dart';
@@ -19,7 +20,7 @@ class _NewsViewState extends State<NewsView> {
   int selectedIndex = 0;
   String query = '';
   final sourcesViewModel = SourcesViewModel();
-  final newsViewModel = NewsViewModel();
+  final newsViewModel = ServiceLocator.newsViewModel;
 
   @override
   void initState() {

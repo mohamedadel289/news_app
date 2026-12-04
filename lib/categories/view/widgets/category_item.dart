@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:news/categories/data/models/categories_model.dart';
 
 class CategoryItem extends StatelessWidget {
