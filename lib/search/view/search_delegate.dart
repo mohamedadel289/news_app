@@ -1,9 +1,13 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:news/news/data/models/News.dart';
 import 'package:news/news/view/widegts/news_webview.dart';
+import 'package:news/search/view_model/search_states.dart';
 import 'package:news/search/view_model/search_view_model.dart';
+import 'package:news/shared/service_locator.dart';
 import 'package:news/shared/theme/app_theme.dart';
-import 'package:provider/provider.dart';
+import 'package:news/shared/widgets/Error_indactor.dart';
+import 'package:news/shared/widgets/Loading_indactor.dart';
 
 class NewSearchDelegate extends SearchDelegate {
   @override
@@ -34,26 +38,27 @@ class NewSearchDelegate extends SearchDelegate {
   // Provider creates the view model and disposes it when the query changes.
   @override
   Widget buildResults(BuildContext context) {
-    return ChangeNotifierProvider(
+    return BlocProvider(
       key: ValueKey(query),
-      create: (_) => SearchViewModel()..searchNews(query),
-      child: Consumer<SearchViewModel>(
-        builder: (context, vm, _) {
-          if (vm.isLoading) {
-            return const Center(child: CircularProgressIndicator());
+      create: (_) => ServiceLocator.searchViewModel..searchNews(query),
+      child: BlocBuilder<SearchViewModel, SearchStates>(
+        builder: (context, state) {
+          if (state is SearchLoading) {
+            return const LoadingIndactor();
+          } else if (state is SearchError) {
+            return ErrorIndactor(state.error);
+          } else if (state is SearchSuccess) {
+            if (state.newsList.isEmpty) {
+              return const Center(child: Text('لا توجد نتائج'));
+            }
+            return ListView.separated(
+              padding: const EdgeInsets.all(16),
+              itemCount: state.newsList.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 16),
+              itemBuilder: (_, i) => _NewsCard(article: state.newsList[i]),
+            );
           }
-          if (vm.errorMessage != null) {
-            return Center(child: Text('Error: ${vm.errorMessage}'));
-          }
-          if (vm.newsList.isEmpty) {
-            return const Center(child: Text('No results found.'));
-          }
-          return ListView.separated(
-            padding: const EdgeInsets.all(16),
-            itemCount: vm.newsList.length,
-            separatorBuilder: (_, _) => const SizedBox(height: 16),
-            itemBuilder: (_, i) => _NewsCard(article: vm.newsList[i]),
-          );
+          return const SizedBox.shrink();
         },
       ),
     );

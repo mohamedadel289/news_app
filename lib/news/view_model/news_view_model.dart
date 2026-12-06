@@ -1,21 +1,18 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:news/news/data/models/News.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news/news/data/repository/news_repository.dart';
+import 'package:news/news/view_model/news_states.dart';
 
-class NewsViewModel with ChangeNotifier {
+class NewsViewModel extends Cubit<NewsStates> {
   final NewsRepository repositery;
-  NewsViewModel(this.repositery);
-  List<News> newsList = [];
-  bool isLoading = false;
-  String? errorMessage;
+  NewsViewModel(this.repositery) : super(NewsInitial());
+
   Future<void> getNews(String sourceID) async {
-    isLoading = true;
+    emit(NewsLoading());
     try {
-      newsList = await repositery.getNews(sourceID);
+      final newsList = await repositery.getNews(sourceID);
+      emit(NewsSuccess(newsList));
     } catch (error) {
-      errorMessage = error.toString();
+      emit(NewsError(error.toString()));
     }
-    isLoading = false;
-    notifyListeners();
   }
 }

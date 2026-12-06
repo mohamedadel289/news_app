@@ -1,21 +1,17 @@
-import 'package:flutter/foundation.dart';
-import 'package:news/sources/date/models/source.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news/sources/date/repository/sources_repository.dart';
+import 'package:news/sources/viewmodel/sources_states.dart';
 
-class SourcesViewModel with ChangeNotifier {
+class SourcesViewModel extends Cubit<SourcesStates> {
   final SourcesRepository repositery;
-  SourcesViewModel(this.repositery);
-  List<Source> sources = [];
-  bool isLoading = false;
-  String? errorMessage;
+  SourcesViewModel(this.repositery) : super(SourcesInitial());
   Future<void> getSources(String categoryId) async {
-    isLoading = true;
+    emit(SourcesLoading());
     try {
-      sources = await repositery.getSources(categoryId);
+      final sources = await repositery.getSources(categoryId);
+      emit(SourcesSuccess(sources));
     } catch (error) {
-      errorMessage = error.toString();
+      emit(SourcesError(error.toString()));
     }
-    isLoading = false;
-    notifyListeners();
   }
 }
