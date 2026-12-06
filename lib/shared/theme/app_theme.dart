@@ -19,7 +19,56 @@ class AppTheme {
     ),
   );
 
-  static ThemeData lightTheme = ThemeData();
+  static ThemeData lightTheme = ThemeData(
+    scaffoldBackgroundColor: white,
+    appBarTheme: const AppBarTheme(
+      backgroundColor: white,
+      foregroundColor: black,
+      centerTitle: true,
+      titleTextStyle: TextStyle(
+        color: black,
+        fontSize: 20,
+        fontWeight: FontWeight.w500,
+      ),
+    ),
+    textTheme: const TextTheme(
+      titleLarge: TextStyle(
+        color: black,
+        fontSize: 24,
+        fontWeight: FontWeight.w500,
+      ),
+      titleMedium: TextStyle(
+        color: black,
+        fontSize: 24,
+        fontWeight: FontWeight.w700,
+      ),
+      headlineLarge: TextStyle(
+        color: black,
+        fontSize: 20,
+        fontWeight: FontWeight.w700,
+      ),
+      headlineMedium: TextStyle(
+        color: black,
+        fontSize: 16,
+        fontWeight: FontWeight.w700,
+      ),
+      headlineSmall: TextStyle(
+        color: black,
+        fontSize: 14,
+        fontWeight: FontWeight.w700,
+      ),
+      titleSmall: TextStyle(
+        color: greyDark,
+        fontSize: 12,
+        fontWeight: FontWeight.w500,
+      ),
+      bodyLarge: TextStyle(
+        color: black,
+        fontSize: 32,
+        fontWeight: FontWeight.w500,
+      ),
+    ),
+  );
   static ThemeData darkTheme = ThemeData(
     scaffoldBackgroundColor: black,
     appBarTheme: const AppBarTheme(
