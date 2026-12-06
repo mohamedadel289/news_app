@@ -24,18 +24,25 @@ class _NewsViewState extends State<NewsView> {
   final sourcesViewModel = ServiceLocator.sourcesViewModel;
   final newsViewModel = ServiceLocator.newsViewModel;
 
-  @override
-  void initState() {
-    super.initState();
-    sourcesViewModel.getSources(widget.categoryId);
-  }
-
   // get apiService => null;
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => sourcesViewModel,
-      child: BlocBuilder<SourcesViewModel, SourcesStates>(
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<SourcesViewModel>(
+          create: (context) => sourcesViewModel..getSources(widget.categoryId),
+        ),
+        BlocProvider<NewsViewModel>(
+          create: (context) => newsViewModel,
+        ),
+      ],
+      child: BlocConsumer<SourcesViewModel, SourcesStates>(
+        listener: (context, state) {
+          if (state is SourcesSuccess && state.sources.isNotEmpty) {
+            newsViewModel.getNews(state.sources[selectedIndex].id!);
+          }
+        },
+
         builder: (_, state) {
           if (state is SourcesLoading) {
             return const LoadingIndactor();
@@ -79,33 +86,30 @@ class _NewsViewState extends State<NewsView> {
 
                 const SizedBox(height: 25.0),
                 Expanded(
-                  child: BlocProvider(
-                    create: (context) => newsViewModel,
-                    child: BlocBuilder<NewsViewModel, NewsStates>(
-                      builder: (_, state) {
-                        if (state is NewsLoading) {
-                          return const LoadingIndactor();
-                        } else if (state is NewsError) {
-                          return ErrorIndactor(state.error);
-                        } else if (state is NewsSuccess) {
-                          final newsList = state.newsList;
-                          return ListView.separated(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 16.0,
-                              vertical: 18.0,
-                            ),
-                            itemBuilder: (context, index) {
-                              return NewsItem(news: newsList[index]);
-                            },
-                            separatorBuilder: (context, index) =>
-                                const SizedBox(height: 16.0),
-                            itemCount: newsList.length,
-                          );
-                        } else {
-                          return const SizedBox();
-                        }
-                      },
-                    ),
+                  child: BlocBuilder<NewsViewModel, NewsStates>(
+                    builder: (_, state) {
+                      if (state is NewsLoading) {
+                        return const LoadingIndactor();
+                      } else if (state is NewsError) {
+                        return ErrorIndactor(state.error);
+                      } else if (state is NewsSuccess) {
+                        final newsList = state.newsList;
+                        return ListView.separated(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16.0,
+                            vertical: 18.0,
+                          ),
+                          itemBuilder: (context, index) {
+                            return NewsItem(news: newsList[index]);
+                          },
+                          separatorBuilder: (context, index) =>
+                              const SizedBox(height: 16.0),
+                          itemCount: newsList.length,
+                        );
+                      } else {
+                        return const SizedBox();
+                      }
+                    },
                   ),
                 ),
               ],

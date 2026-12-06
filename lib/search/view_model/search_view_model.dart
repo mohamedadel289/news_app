@@ -1,41 +1,19 @@
-import 'package:flutter/foundation.dart';
-import 'package:news/news/data/models/News.dart';
-import 'package:news/search/data/data_sources/search_data_source.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:news/search/data/data_sources/repository/search_repository.dart';
+import 'package:news/search/view_model/search_states.dart';
 
-class SearchViewModel with ChangeNotifier {
-  final _dataSource = SearchDataSource();
-
-  List<News> newsList = [];
-  bool isLoading = false;
-  String? errorMessage;
-  bool _disposed = false;
+class SearchViewModel extends Cubit<SearchStates> {
+  final SearchRepository repository;
+  SearchViewModel(this.repository) : super(SearchInitial());
 
   Future<void> searchNews(String query) async {
     if (query.trim().isEmpty) return;
-
-    isLoading = true;
-    errorMessage = null;
-    notifyListeners();
-
+    emit(SearchLoading());
     try {
-      final response = await _dataSource.searchNews(query);
-      newsList = response.NewsList ?? [];
-    } catch (e) {
-      errorMessage = e.toString();
+      final newsList = await repository.searchNews(query);
+      if (!isClosed) emit(SearchSuccess(newsList));
+    } catch (error) {
+      if (!isClosed) emit(SearchError(error.toString()));
     }
-
-    isLoading = false;
-    notifyListeners();
-  }
-
-  @override
-  void notifyListeners() {
-    if (!_disposed) super.notifyListeners();
-  }
-
-  @override
-  void dispose() {
-    _disposed = true;
-    super.dispose();
   }
 }
