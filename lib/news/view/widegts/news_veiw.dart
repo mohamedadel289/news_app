@@ -1,13 +1,15 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:news/news/view/widegts/News.Item.dart';
+import 'package:news/news/view_model/news_states.dart';
 import 'package:news/news/view_model/news_view_model.dart';
 import 'package:news/shared/service_locator.dart';
 import 'package:news/shared/theme/app_theme.dart';
 import 'package:news/shared/widgets/Error_indactor.dart';
 import 'package:news/shared/widgets/Loading_indactor.dart';
 import 'package:news/sources/view/widgets/tab_item.dart';
+import 'package:news/sources/viewmodel/sources_states.dart';
 import 'package:news/sources/viewmodel/sources_view_model.dart';
-import 'package:provider/provider.dart';
 
 class NewsView extends StatefulWidget {
   const NewsView({super.key, required this.categoryId});
@@ -31,16 +33,16 @@ class _NewsViewState extends State<NewsView> {
   // get apiService => null;
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
+    return BlocProvider(
       create: (context) => sourcesViewModel,
-      child: Consumer<SourcesViewModel>(
-        builder: (_, viewModel, _) {
-          if (viewModel.isLoading) {
+      child: BlocBuilder<SourcesViewModel, SourcesStates>(
+        builder: (_, state) {
+          if (state is SourcesLoading) {
             return const LoadingIndactor();
-          } else if (viewModel.errorMessage != null) {
-            return ErrorIndactor(viewModel.errorMessage!);
-          } else {
-            final sources = viewModel.sources;
+          } else if (state is SourcesError) {
+            return ErrorIndactor(state.error);
+          } else if (state is SourcesSuccess) {
+            final sources = state.sources;
             query.isEmpty
                 ? newsViewModel.getNews(sources[selectedIndex].id!)
                 : newsViewModel.getNews(query);
@@ -77,16 +79,16 @@ class _NewsViewState extends State<NewsView> {
 
                 const SizedBox(height: 25.0),
                 Expanded(
-                  child: ChangeNotifierProvider(
+                  child: BlocProvider(
                     create: (context) => newsViewModel,
-                    child: Consumer<NewsViewModel>(
-                      builder: (_, viewModel, _) {
-                        if (viewModel.isLoading) {
+                    child: BlocBuilder<NewsViewModel, NewsStates>(
+                      builder: (_, state) {
+                        if (state is NewsLoading) {
                           return const LoadingIndactor();
-                        } else if (viewModel.errorMessage != null) {
-                          return ErrorIndactor(viewModel.errorMessage!);
-                        } else {
-                          final newsList = viewModel.newsList;
+                        } else if (state is NewsError) {
+                          return ErrorIndactor(state.error);
+                        } else if (state is NewsSuccess) {
+                          final newsList = state.newsList;
                           return ListView.separated(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 16.0,
@@ -99,6 +101,8 @@ class _NewsViewState extends State<NewsView> {
                                 const SizedBox(height: 16.0),
                             itemCount: newsList.length,
                           );
+                        } else {
+                          return const SizedBox();
                         }
                       },
                     ),
@@ -106,6 +110,8 @@ class _NewsViewState extends State<NewsView> {
                 ),
               ],
             );
+          } else {
+            return const SizedBox();
           }
         },
       ),
