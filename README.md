@@ -1,17 +1,42 @@
-# news
+# News App
 
-A new Flutter project.
+A modern news reader application built with Flutter, MVVM architecture, and REST APIs.
 
-## Getting Started
+## Screenshots
 
-This project is a starting point for a Flutter application.
+| Splash | Categories | News Feed | Article Preview | Drawer |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="screenshots/splash.png" width="170" /> | <img src="screenshots/categories.png" width="170" /> | <img src="screenshots/news_feed.png" width="170" /> | <img src="screenshots/article_preview.png" width="170" /> | <img src="screenshots/drawer.png" width="170" /> |
 
-A few resources to get you started if this is your first Flutter project:
+## Features
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- Browse curated news categories (`General`, `Business`, `Sports`, `Technology`, `Health`, `Science`, `Entertainment`)
+- Filter headlines dynamically across scrollable news-source tabs
+- Real-time article search using Flutter's `SearchDelegate`
+- Article preview modal sheet with full in-app article view via `WebView` and external browser launch
+- Dedicated loading and error handling states with relative timestamps (`timeago`)
+- Dark theme UI with native Android 12+ splash screen and branding
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Architecture & Built With
+
+- **Framework & Language:** Flutter, Dart
+- **Architecture:** MVVM + Repository & Data-Source Pattern + Service Locator
+- **State Management:** Provider (`ChangeNotifier` & `Consumer`)
+- **Networking & Web:** REST APIs (`http`), JSON serialization, `webview_flutter`, `url_launcher`
+- **UI & Assets:** Custom Dark Theme, `flutter_svg`, `flutter_native_splash`, `timeago`
+
+## Project Structure
+
+- `lib/categories/` — Category models and category selection UI
+- `lib/sources/` — News sources data sources, repository, view model, and source tab widgets
+- `lib/news/` — Articles data sources, repository, view model, feed list, preview sheet, and in-app WebView
+- `lib/search/` — Article search data source, view model, and search delegate UI
+- `lib/home/` — Home scaffold and navigation drawer
+- `lib/shared/` — Service locator, theme configuration, API constants, and reusable state indicators
+
+## Run Locally
+
+```bash
+flutter pub get
+flutter run
+```
