@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:news/l10n/app_localizations.dart';
 import 'package:news/news/data/models/News.dart';
 import 'package:news/news/view/widegts/news_webview.dart';
 import 'package:timeago/timeago.dart' as timeago;
@@ -13,6 +14,7 @@ class NewsItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final TextTheme theme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
     return InkWell(
       onTap: () {
         showAppBottomSheet(context);
@@ -22,7 +24,7 @@ class NewsItem extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16.0),
           border: Border.all(
-            color: Colors.white,
+            color: Theme.of(context).appBarTheme.foregroundColor ?? Colors.white,
             width: 1.0,
           ),
         ),
@@ -63,7 +65,7 @@ class NewsItem extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    'By : ${news.source?.name ?? 'Unknown'}',
+                    l10n.byline(news.source?.name ?? l10n.unknownSource),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: theme.titleSmall,
@@ -86,6 +88,7 @@ class NewsItem extends StatelessWidget {
   void showAppBottomSheet(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     final theme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
 
     showModalBottomSheet(
       isScrollControlled: true,
@@ -172,8 +175,10 @@ class NewsItem extends StatelessWidget {
                       }, //news.url == null ? null : _launchUrl,
 
                       child: Text(
-                        'View Full Article',
-                        style: theme.headlineMedium,
+                        l10n.viewFullArticle,
+                        style: theme.headlineMedium?.copyWith(
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                   ],

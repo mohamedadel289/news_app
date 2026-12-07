@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:news/l10n/app_localizations.dart';
 import 'package:news/news/data/models/News.dart';
 import 'package:news/news/view/widegts/news_webview.dart';
 import 'package:news/search/view_model/search_states.dart';
@@ -10,8 +11,7 @@ import 'package:news/shared/widgets/Error_indactor.dart';
 import 'package:news/shared/widgets/Loading_indactor.dart';
 
 class NewSearchDelegate extends SearchDelegate {
-  @override
-  String? get searchFieldLabel => 'ابحث عن أخبار';
+  NewSearchDelegate({super.searchFieldLabel});
 
   @override
   TextStyle? get searchFieldStyle =>
@@ -32,12 +32,14 @@ class NewSearchDelegate extends SearchDelegate {
   );
 
   @override
-  Widget buildSuggestions(BuildContext context) =>
-      const Center(child: Text('اكتب واضغط بحث'));
+  Widget buildSuggestions(BuildContext context) => Center(
+    child: Text(AppLocalizations.of(context)!.searchPrompt),
+  );
 
   // Provider creates the view model and disposes it when the query changes.
   @override
   Widget buildResults(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return BlocProvider(
       key: ValueKey(query),
       create: (_) => ServiceLocator.searchViewModel..searchNews(query),
@@ -49,7 +51,7 @@ class NewSearchDelegate extends SearchDelegate {
             return ErrorIndactor(state.error);
           } else if (state is SearchSuccess) {
             if (state.newsList.isEmpty) {
-              return const Center(child: Text('لا توجد نتائج'));
+              return Center(child: Text(l10n.noSearchResults));
             }
             return ListView.separated(
               padding: const EdgeInsets.all(16),
@@ -78,7 +80,9 @@ class _NewsCard extends StatelessWidget {
       onTap: () {
         if (article.url == null || article.url!.isEmpty) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('رابط المقال غير متاح')),
+            SnackBar(
+              content: Text(AppLocalizations.of(context)!.articleLinkUnavailable),
+            ),
           );
           return;
         }

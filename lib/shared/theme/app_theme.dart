@@ -20,6 +20,7 @@ class AppTheme {
   );
 
   static ThemeData lightTheme = ThemeData(
+    brightness: Brightness.light,
     scaffoldBackgroundColor: white,
     appBarTheme: const AppBarTheme(
       backgroundColor: white,
@@ -63,13 +64,14 @@ class AppTheme {
         fontWeight: FontWeight.w500,
       ),
       bodyLarge: TextStyle(
-        color: black,
+        color: white,
         fontSize: 32,
         fontWeight: FontWeight.w500,
       ),
     ),
   );
   static ThemeData darkTheme = ThemeData(
+    brightness: Brightness.dark,
     scaffoldBackgroundColor: black,
     appBarTheme: const AppBarTheme(
       backgroundColor: black,

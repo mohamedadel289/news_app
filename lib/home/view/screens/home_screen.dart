@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:news/categories/data/models/categories_model.dart';
 import 'package:news/categories/view/widgets/categories_veiw.dart';
 import 'package:news/home/view/widgets/home_drawer.dart';
+import 'package:news/l10n/app_localizations.dart';
 import 'package:news/news/view/widegts/news_veiw.dart';
 import 'package:news/search/view/search_delegate.dart';
 
@@ -19,6 +20,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
         actions: [
@@ -27,13 +29,15 @@ class _HomeScreenState extends State<HomeScreen> {
             onPressed: () {
               showSearch(
                 context: context,
-                delegate: NewSearchDelegate(),
+                delegate: NewSearchDelegate(searchFieldLabel: l10n.searchHint),
               );
             },
           ),
         ],
         title: Text(
-          selectedCategory == null ? 'Home' : selectedCategory!.name,
+          selectedCategory == null
+              ? l10n.home
+              : l10n.categoryName(selectedCategory!.id),
         ),
       ),
       drawer: HomeDrawer(onHomePressed: onBackPressed),

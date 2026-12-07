@@ -4,7 +4,6 @@ import 'package:news/news/view/widegts/News.Item.dart';
 import 'package:news/news/view_model/news_states.dart';
 import 'package:news/news/view_model/news_view_model.dart';
 import 'package:news/shared/service_locator.dart';
-import 'package:news/shared/theme/app_theme.dart';
 import 'package:news/shared/widgets/Error_indactor.dart';
 import 'package:news/shared/widgets/Loading_indactor.dart';
 import 'package:news/sources/view/widgets/tab_item.dart';
@@ -20,7 +19,6 @@ class NewsView extends StatefulWidget {
 
 class _NewsViewState extends State<NewsView> {
   int selectedIndex = 0;
-  String query = '';
   final sourcesViewModel = ServiceLocator.sourcesViewModel;
   final newsViewModel = ServiceLocator.newsViewModel;
 
@@ -50,9 +48,7 @@ class _NewsViewState extends State<NewsView> {
             return ErrorIndactor(state.error);
           } else if (state is SourcesSuccess) {
             final sources = state.sources;
-            query.isEmpty
-                ? newsViewModel.getNews(sources[selectedIndex].id!)
-                : newsViewModel.getNews(query);
+
             return Column(
               children: [
                 DefaultTabController(
@@ -60,17 +56,18 @@ class _NewsViewState extends State<NewsView> {
                   child: TabBar(
                     isScrollable: true,
                     dividerColor: Colors.transparent,
-                    indicatorColor: AppTheme.white,
+                    indicatorColor: Theme.of(context)
+                        .appBarTheme
+                        .foregroundColor,
                     tabAlignment: .start,
                     labelPadding: const EdgeInsetsDirectional.only(end: 16.0),
                     padding: const EdgeInsetsDirectional.only(start: 16.0),
                     onTap: (index) {
                       if (selectedIndex == index) return;
-                      if (selectedIndex != index) {
-                        setState(() {
-                          selectedIndex = index;
-                        });
-                      }
+                      setState(() {
+                        selectedIndex = index;
+                      });
+                      newsViewModel.getNews(sources[selectedIndex].id!);
                     },
                     tabs: sources
                         .map(

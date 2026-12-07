@@ -1,0 +1,46 @@
+{
+  "@@locale": "en",
+  "appTitle": "News App",
+  "home": "Home",
+  "newsApp": "News App",
+  "goToHome": "Go To Home",
+  "homeGreeting": "Good morning",
+  "homeSubtitle": "Here is some news for you",
+  "theme": "Theme",
+  "dark": "Dark",
+  "light": "Light",
+  "language": "Language",
+  "english": "English",
+  "arabic": "Arabic",
+  "searchHint": "Search for news",
+  "searchPrompt": "Type and press search",
+  "noSearchResults": "No results found",
+  "articleLinkUnavailable": "Article link is unavailable",
+  "viewFullArticle": "View Full Article",
+  "categoryName": "{category, select, general{General} business{Business} sports{Sports} technology{Technology} health{Health} science{Science} entertainment{Entertainment} other{{category}}}",
+  "@categoryName": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "byline": "By: {author}",
+  "@byline": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "unknownSource": "Unknown",
+  "genericError": "Something went wrong",
+  "webViewTitle": "News",
+  "categoryGeneral": "General",
+  "categoryBusiness": "Business",
+  "categorySports": "Sports",
+  "categoryTechnology": "Technology",
+  "categoryEntertainment": "Entertainment",
+  "categoryHealth": "Health",
+  "categoryScience": "Science"
+}

@@ -1,0 +1,40 @@
+{
+  "@@locale": "ar",
+  "appTitle": "أخبار",
+  "newsApp": "تطبيق الأخبار",
+  "home": "الرئيسية",
+  "goToHome": "العودة إلى الرئيسية",
+  "homeGreeting": "صباح الخير",
+  "homeSubtitle": "إليك بعض الأخبار",
+  "theme": "المظهر",
+  "dark": "داكن",
+
+  "light": "فاتح",
+  "language": "اللغة",
+  "english": "الإنجليزية",
+  "arabic": "العربية",
+  "searchHint": "ابحث عن الأخبار",
+  "searchPrompt": "اكتب واضغط على بحث",
+  "noSearchResults": "لا توجد نتائج",
+  "articleLinkUnavailable": "رابط المقال غير متاح",
+  "viewFullArticle": "عرض المقال كاملًا",
+  "categoryName": "{category, select, general{عام} business{أعمال} sports{رياضة} technology{تكنولوجيا} health{صحة} science{علوم} entertainment{ترفيه} other{{category}}}",
+  "byline": "بقلم: {author}",
+  "@byline": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "unknownSource": "غير معروف",
+  "genericError": "حدث خطأ ما",
+  "webViewTitle": "الأخبار",
+  "categoryGeneral": "عام",
+  "categoryBusiness": "الأعمال",
+  "categorySports": "الرياضة",
+  "categoryTechnology": "التكنولوجيا",
+  "categoryEntertainment": "الترفيه",
+  "categoryHealth": "الصحة",
+  "categoryScience": "العلوم"
+}

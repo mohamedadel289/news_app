@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:news/categories/data/models/categories_model.dart';
 import 'package:news/categories/view/widgets/category_item.dart';
+import 'package:news/l10n/app_localizations.dart';
 
 class CategoriesView extends StatelessWidget {
   final void Function(CategoriesModel) onCategorySelected;
@@ -8,6 +9,7 @@ class CategoriesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
       child: Column(
@@ -16,7 +18,7 @@ class CategoriesView extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 15.0),
             child: Text(
-              'Good Morning\nHere is Some News For You',
+              '${l10n.homeGreeting}\n${l10n.homeSubtitle}',
               style: Theme.of(context).textTheme.titleLarge,
             ),
           ),
