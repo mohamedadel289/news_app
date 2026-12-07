@@ -1,8 +1,17 @@
-android/** linguist-vendored
-ios/** linguist-vendored
-web/** linguist-vendored
-windows/** linguist-vendored
-linux/** linguist-vendored
-macos/** linguist-vendored
-assets/** linguist-vendored
-*.html linguist-vendored
+android/** linguist-vendored linguist-detectable=false
+ios/** linguist-vendored linguist-detectable=false
+web/** linguist-vendored linguist-detectable=false
+windows/** linguist-vendored linguist-detectable=false
+linux/** linguist-vendored linguist-detectable=false
+macos/** linguist-vendored linguist-detectable=false
+assets/** linguist-vendored linguist-detectable=false
+asset/** linguist-vendored linguist-detectable=false
+*.html linguist-vendored linguist-detectable=false
+*.cpp linguist-vendored linguist-detectable=false
+*.h linguist-vendored linguist-detectable=false
+*.cc linguist-vendored linguist-detectable=false
+*.c linguist-vendored linguist-detectable=false
+*.cmake linguist-vendored linguist-detectable=false
+CMakeLists.txt linguist-vendored linguist-detectable=false
+*.swift linguist-vendored linguist-detectable=false
+*.rc linguist-vendored linguist-detectable=false
