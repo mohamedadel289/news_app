@@ -1,9 +1,11 @@
 flutter_native_splash:
   color: "#FFFFFF"
-  image: asset/images/splash_logo.png
+  image: asset/images/splash_logo_light.png
   color_dark: "#171717"
+  image_dark: asset/images/splash_logo.png
 
   android_12:
     color: "#FFFFFF"
-    image: asset/images/splash_logo.png
+    image: asset/images/splash_logo_light.png
     color_dark: "#171717"
+    image_dark: asset/images/splash_logo.png
